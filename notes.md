@@ -27,3 +27,6 @@ The script should be run a second time to verify that deployment is repeatable a
 
 ## 7. Presentation-day cleanup
 Keep the AWS infrastructure running for the presentation. After the presentation, run the Terraform destroy command and then execute `verify-teardown.sh` as required by the project instructions.
+
+## 8. Idempotency test
+Ran `./deploy.sh` a second time after the initial successful deployment. The script completed successfully again: the data, worker, and web tier health checks passed, and the Vote and Result services remained active. Existing Python dependencies and system packages were already installed.
