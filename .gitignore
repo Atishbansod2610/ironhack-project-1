@@ -33,3 +33,11 @@ crash.log
 # Project 1: keys, secrets and local files never go to git
 .env
 *.env
+
+# Local build output and SSH configuration
+build/
+ssh_config
+
+# Generated .NET build files
+**/bin/
+**/obj/

@@ -1,0 +1,17 @@
+[Unit]
+Description=Voting App Result Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=votingapp-result
+Group=votingapp-result
+WorkingDirectory=/opt/votingapp-result
+EnvironmentFile=/etc/votingapp-result.env
+ExecStart=/usr/bin/node /opt/votingapp-result/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
