@@ -12,7 +12,7 @@ The infrastructure uses three EC2 instances across public and private subnets. T
 - **Redis** — stores incoming votes.
 - **PostgreSQL** — stores processed votes.
 
-The application source code is kept unchanged. Infrastructure and service configuration are managed separately.
+The original application was used as the foundation. A small frontend adjustment was made to allow repeated voting in every-click mode. Infrastructure and service configuration are managed separately.
 
 ## Architecture
 
@@ -83,7 +83,7 @@ flowchart TB
 - Git and SSH client
 - .NET SDK 10
 
-The S3 backend bucket configured in `terraform/backend.tf` must exist before Terraform initialization.
+The S3 backend bucket `votingapp-tfstate-atish-686699774218` must exist in `us-east-1` before Terraform initialization. The bucket uses versioning, server-side encryption, and public access blocking.
 
 ## Provision infrastructure
 
